@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #faf3e8;
+  --bg-sand: #efe4d2;
+  --bg-sand-deep: #e5d6be;
+  --bg-forest: #2f3e2c;
+  --bg-forest-deep: #243022;
+  --ink: #141414;
+  --ink-muted: #4a453c;
+  --ink-soft: #6a6357;
+  --gold: #b08d4a;
+  --gold-text: #85652a;
+  --gold-light: #d5b878;
+  --cream-text: #f6efe2;
+  --cream-muted: #d5cbb8;
+  --rule-ink: rgba(20, 20, 20, 0.14);
+  --rule-gold: rgba(176, 141, 74, 0.42);
+  --rule-light: rgba(246, 239, 226, 0.18);
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-cream);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-cream);
+    color: var(--ink);
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: var(--bg-forest);
+    color: var(--cream-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-sans-body {
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle archival film-grain overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Soft editorial hairline dividers */
+.hairline-gold {
+  height: 1px;
+  background-color: var(--rule-gold);
+}
+
+.hairline-ink {
+  height: 1px;
+  background-color: var(--rule-ink);
+}
+
+/* Fine diagonal hatching used in editorial image slots */
+.slot-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(20, 20, 20, 0.035),
+    rgba(20, 20, 20, 0.035) 1px,
+    transparent 1px,
+    transparent 11px
+  );
+}
+
+.slot-hatch-light {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(246, 239, 226, 0.06),
+    rgba(246, 239, 226, 0.06) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+/* Continuous marquee */
+@keyframes editorial-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: editorial-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track.slow {
+  animation-duration: 52s;
+}
+
+.marquee-shell:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Subtle idle float for 3D book */
+@keyframes book-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.book-float {
+  animation: book-float 6.5s ease-in-out infinite;
+}
+
+/* Scroll cue vertical drift */
+@keyframes scroll-line-pulse {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  30% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.scroll-cue-line {
+  animation: scroll-line-pulse 2.2s ease-in-out infinite;
+}
+
+/* Linen cloth texture for hardcover book */
+.book-cloth {
+  background-color: #2f3e2c;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.06), transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.06) 0px,
+      rgba(0, 0, 0, 0.06) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Paper block edge lines on 3D book */
+.book-pages {
+  background-color: #f3ead8;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(20, 20, 20, 0.14) 0px,
+    rgba(20, 20, 20, 0.03) 1px,
+    transparent 1px,
+    transparent 2.5px
+  );
+}
+
+/* Custom cursor active on pointer: fine */
+@media (pointer: fine) and (hover: hover) {
+  body.has-custom-cursor {
+    cursor: none;
+  }
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: none;
+  }
+}
+
+/* Fluid reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .book-float,
+  .scroll-cue-line {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Editorial nav underline */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 100%;
+  background-color: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-editorial);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
