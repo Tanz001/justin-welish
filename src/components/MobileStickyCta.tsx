@@ -12,13 +12,12 @@ export const MobileStickyCta: React.FC<MobileStickyCtaProps> = ({ onSubscribeCli
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      const finalCta = document.getElementById('final-cta');
-      let nearEnd = false;
-      if (finalCta) {
-        const rect = finalCta.getBoundingClientRect();
-        nearEnd = rect.top < window.innerHeight * 0.92;
-      }
-      setVisible(y > 540 && !nearEnd);
+      // Never sit on top of a real signup form
+      const formInView = [...document.querySelectorAll('main form')].some((f) => {
+        const r = f.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0;
+      });
+      setVisible(y > 540 && !formInView);
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -39,10 +38,10 @@ export const MobileStickyCta: React.FC<MobileStickyCtaProps> = ({ onSubscribeCli
           <button
             type="button"
             onClick={onSubscribeClick}
-            className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#B08D4A]/50 bg-[#141414]/92 px-5 py-2.5 text-xs font-medium text-[#FAF3E8] backdrop-blur-md shadow-[0_12px_30px_rgba(20,20,20,0.22)] active:scale-[0.98]"
+            className="pointer-events-auto inline-flex items-center gap-2 rounded-full  bg-[#14284B] px-5 py-3.5 text-sm font-semibold text-[#FFFFFF] shadow-[0_12px_30px_rgba(20,20,20,0.22)] active:scale-[0.98]"
           >
             <span>Subscribe to The Saturday Essay</span>
-            <ArrowRight className="h-3.5 w-3.5 text-[#D5B878]" />
+            <ArrowRight className="h-3.5 w-3.5 text-[#9CC4EC]" />
           </button>
         </motion.div>
       ) : null}

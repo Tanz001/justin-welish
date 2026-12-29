@@ -10,7 +10,7 @@ interface FooterProps {
 const SocialLinks = [
   {
     name: 'LinkedIn',
-    href: 'https://www.linkedin.com',
+    href: 'https://www.linkedin.com/in/justinwelsh/',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
         <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
@@ -19,28 +19,10 @@ const SocialLinks = [
   },
   {
     name: 'X',
-    href: 'https://x.com',
+    href: 'https://x.com/thejustinwelsh',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'YouTube',
-    href: 'https://www.youtube.com',
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
-        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Substack',
-    href: 'https://substack.com',
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
-        <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
       </svg>
     ),
   },
@@ -52,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ scrollProgress, onNavigate }) =>
   const offset = circumference * (1 - Math.min(Math.max(scrollProgress, 0), 1));
 
   return (
-    <footer className="bg-[#243022] text-[#F6EFE2] border-t border-[#F6EFE2]/12">
+    <footer className="bg-[#0E1D38] text-[#FFFFFF] border-t border-[#FFFFFF]/12">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-14 sm:py-16">
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
           {/* Wordmark */}
@@ -63,14 +45,14 @@ export const Footer: React.FC<FooterProps> = ({ scrollProgress, onNavigate }) =>
                 e.preventDefault();
                 onNavigate('#top');
               }}
-              className="inline-flex items-baseline gap-2.5 text-[#F6EFE2]"
+              className="inline-flex items-baseline gap-2.5 text-[#FFFFFF]"
             >
-              <span className="font-display text-3xl font-medium tracking-[-0.04em]">
-                tse<span className="text-[#D5B878]">.</span>
+              <span className="wide text-2xl">
+                Justin Welsh
               </span>
-              <span className="text-sm text-[#D5CBB8]">Justin Welsh</span>
+              
             </a>
-            <p className="text-xs text-[#D5CBB8]/80">
+            <p className="text-sm text-[#D5E4F4]">
               One essay, every Saturday. Five minutes, no noise.
             </p>
           </div>
@@ -85,7 +67,7 @@ export const Footer: React.FC<FooterProps> = ({ scrollProgress, onNavigate }) =>
                   e.preventDefault();
                   onNavigate(link.href);
                 }}
-                className="text-sm text-[#D5CBB8] transition-colors hover:text-[#D5B878] whitespace-nowrap"
+                className="text-sm text-[#D5E4F4] transition-colors hover:text-[#9CC4EC] whitespace-nowrap"
               >
                 {link.label}
               </a>
@@ -96,9 +78,9 @@ export const Footer: React.FC<FooterProps> = ({ scrollProgress, onNavigate }) =>
           <button
             type="button"
             onClick={() => onNavigate('#top')}
-            data-cursor="Top"
+           
             aria-label="Scroll back to top"
-            className="group relative inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[#F6EFE2] transition-colors hover:text-[#D5B878]"
+            className="group relative inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[#FFFFFF] transition-colors hover:text-[#9CC4EC]"
           >
             <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
               <circle
@@ -114,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({ scrollProgress, onNavigate }) =>
                 cy="24"
                 r={radius}
                 fill="none"
-                stroke="#D5B878"
+                stroke="#9CC4EC"
                 strokeWidth="1.75"
                 strokeDasharray={circumference}
                 strokeDashoffset={offset}
@@ -125,10 +107,11 @@ export const Footer: React.FC<FooterProps> = ({ scrollProgress, onNavigate }) =>
           </button>
         </div>
 
-        <div className="mt-12 flex flex-col gap-5 border-t border-[#F6EFE2]/12 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-[#D5CBB8]/75">
-            &copy; {new Date().getFullYear()} Justin Welsh. All rights reserved. Update social links
-            and legal policies before launch.
+        <div className="mt-12 flex flex-col gap-5 border-t border-[#FFFFFF]/12 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl text-sm text-[#D5E4F4]">
+            Unofficial concept page, made for a 30-day web design challenge. Not affiliated with or
+            endorsed by Justin Welsh. The real thing is at{' '}
+            <a className="underline underline-offset-4" href="https://www.justinwelsh.me" target="_blank" rel="noopener noreferrer">justinwelsh.me</a>.
           </p>
 
           <div className="flex items-center gap-3">
@@ -139,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({ scrollProgress, onNavigate }) =>
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.name}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F6EFE2]/16 text-[#D5CBB8] transition-colors hover:border-[#D5B878] hover:text-[#D5B878]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#FFFFFF]/16 text-[#D5E4F4] transition-colors hover:border-[#9CC4EC] hover:text-[#9CC4EC]"
               >
                 {social.icon}
               </a>

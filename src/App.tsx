@@ -1,20 +1,16 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, ScrollTrigger } from './lib';
 import { MotionConfig } from 'framer-motion';
 import type { EssaySample, ProductItem } from './data/content';
-import { Preloader } from './components/ui/Preloader';
-import { CustomCursor } from './components/ui/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { TrustBar } from './components/TrustBar';
+import { FiguresSection } from './components/FiguresSection';
 import { ManifestoSection } from './components/ManifestoSection';
-import { SaturdayEssaySection } from './components/SaturdayEssaySection';
+import { EssaysSection } from './components/EssaysSection';
 import { ProductsSection } from './components/ProductsSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { StoryTimelineSection } from './components/StoryTimelineSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
 import { SponsorSection } from './components/SponsorSection';
 import { BookSection } from './components/BookSection';
 import { FaqSection } from './components/FaqSection';
@@ -27,32 +23,23 @@ import {
   SponsorInquiryModal,
 } from './components/EditorialModals';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const OBSERVED_SECTION_IDS = ['essays', 'products', 'about', 'sponsor', 'book'];
 
 export default function App() {
   const lenisRef = useRef<Lenis | null>(null);
-  const [heroReady, setHeroReady] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState('');
   const [selectedEssay, setSelectedEssay] = useState<EssaySample | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
   const [sponsorModalOpen, setSponsorModalOpen] = useState(false);
 
-  const handlePreloaderComplete = useCallback(() => {
-    setHeroReady(true);
-    // Refresh ScrollTrigger measurements once preloader clears
-    requestAnimationFrame(() => ScrollTrigger.refresh());
-  }, []);
-
   // Initialize Lenis smooth scrolling synced with GSAP ScrollTrigger
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      setHeroReady(true);
-      return;
-    }
+    if (reduced) return;
+
+    // Section heights shift once the web font arrives
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
     const lenis = new Lenis({
       duration: 1.15,
@@ -155,25 +142,14 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#FAF3E8] text-[#141414]">
+      <div className="relative min-h-screen bg-white">
         {/* Skip link for keyboard accessibility */}
         <a
           href="#essays"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[130] focus:rounded-full focus:bg-[#141414] focus:px-5 focus:py-2.5 focus:text-sm focus:text-[#FAF3E8]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[130] focus:rounded-full focus:bg-[#101B30] focus:px-5 focus:py-2.5 focus:text-sm focus:text-white"
         >
           Skip to main content
         </a>
-
-        {/* Archival film-grain texture */}
-        <div className="film-grain" aria-hidden="true" />
-
-        {/* Preloader monogram animation */}
-        <Preloader onComplete={handlePreloaderComplete} />
-
-        {/* Desktop contextual custom cursor */}
-        <CustomCursor />
-
-        {/* 0. Sticky Navigation */}
         <Navbar
           activeSection={activeSection}
           onNavigate={handleNavigate}
@@ -181,44 +157,18 @@ export default function App() {
         />
 
         <main>
-          {/* 1. Hero */}
-          <HeroSection ready={heroReady} />
-
-          {/* 2. Trust Bar & Theme Ticker */}
-          <TrustBar />
-
-          {/* 3. The Problem / Manifesto (scroll-scrubbed words) */}
+          <HeroSection />
+          <FiguresSection />
           <ManifestoSection />
-
-          {/* 4. The Saturday Essay (flagship) */}
-          <SaturdayEssaySection onSelectEssay={setSelectedEssay} />
-
-          {/* 5. The Systems (products + interactive selector) */}
+          <EssaysSection onSelectEssay={setSelectedEssay} />
           <ProductsSection onSelectProduct={setSelectedProduct} />
-
-          {/* 6. How It Works (drawing SVG path) */}
           <HowItWorksSection />
-
-          {/* 7. The Story (pinned horizontal-scroll timeline) */}
           <StoryTimelineSection />
-
-          {/* 8. Proof / Wall of Love */}
-          <TestimonialsSection />
-
-          {/* 9. Sponsor the Essay (dark forest-green inverted band) */}
           <SponsorSection onOpenSponsorModal={() => setSponsorModalOpen(true)} />
-
-          {/* 10. The Book (CSS 3D tilting hardcover) */}
           <BookSection />
-
-          {/* 11. FAQ */}
           <FaqSection />
-
-          {/* 12. Final CTA */}
           <FinalCtaSection />
         </main>
-
-        {/* 13. Footer */}
         <Footer scrollProgress={scrollProgress} onNavigate={handleNavigate} />
 
         {/* Subtle mobile sticky subscribe pill */}

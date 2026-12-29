@@ -68,21 +68,19 @@ export const EmailCaptureForm: React.FC<EmailCaptureFormProps> = ({
   const isDark = theme === 'dark';
 
   const containerClasses = isDark
-    ? 'bg-[#243022] border-[#F6EFE2]/22 focus-within:border-[#D5B878]'
-    : 'bg-[#FFFDF9] border-[#141414]/18 focus-within:border-[#B08D4A]';
+    ? 'bg-white border-white focus-within:ring-4 focus-within:ring-white/35'
+    : 'bg-white border-[#101B30]/25 focus-within:border-[#101B30] focus-within:ring-4 focus-within:ring-[#14284B]/12';
 
-  const inputClasses = isDark
-    ? 'text-[#F6EFE2] placeholder:text-[#D5CBB8]/65'
-    : 'text-[#141414] placeholder:text-[#6A6357]/80';
+  const inputClasses = 'text-[#101B30] placeholder:text-[#54627A]';
 
   const buttonClasses = isDark
-    ? 'bg-[#D5B878] text-[#141414] hover:bg-[#E4CB93]'
-    : 'bg-[#141414] text-[#FAF3E8] hover:bg-[#2F3E2C]';
+    ? 'bg-[#14284B] text-white hover:bg-[#0E1D38]'
+    : 'bg-[#DB2B16] text-white hover:bg-[#B82210]';
 
-  const helperClasses = isDark ? 'text-[#D5CBB8]' : 'text-[#6A6357]';
+  const helperClasses = isDark ? 'text-white' : 'text-[#54627A]';
 
   const sizePad = size === 'lg' ? 'p-2 sm:p-2.5' : 'p-1.5';
-  const inputSize = size === 'lg' ? 'px-5 py-3.5 text-base sm:text-lg' : 'px-4 py-2.5 text-sm sm:text-base';
+  const inputSize = size === 'lg' ? 'px-5 py-3.5 text-base sm:text-lg' : 'px-4 py-2.5 text-base';
   const btnSize = size === 'lg' ? 'px-6 sm:px-8 py-3.5 text-sm sm:text-base' : 'px-5 py-2.5 text-sm';
 
   return (
@@ -99,19 +97,19 @@ export const EmailCaptureForm: React.FC<EmailCaptureFormProps> = ({
             aria-live="polite"
             className={`flex items-start gap-4 rounded-2xl border p-5 ${
               isDark
-                ? 'bg-[#243022] border-[#D5B878]/50 text-[#F6EFE2]'
-                : 'bg-[#EFE4D2]/70 border-[#B08D4A]/45 text-[#141414]'
+                ? 'bg-[#14284B] border-[#14284B] text-white'
+                : 'bg-[#DCEAF7]/70 border-[#DB2B16]/45 text-[#101B30]'
             }`}
           >
             <div
               className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                isDark ? 'bg-[#D5B878]/20' : 'bg-[#2F3E2C]/10'
+                isDark ? 'bg-[#9CC4EC]/20' : 'bg-[#14284B]/10'
               }`}
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
                 <motion.path
                   d="M5 12.5L9.5 17L19 7.5"
-                  stroke={isDark ? '#D5B878' : '#2F3E2C'}
+                  stroke={isDark ? '#9CC4EC' : '#14284B'}
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -122,7 +120,7 @@ export const EmailCaptureForm: React.FC<EmailCaptureFormProps> = ({
               </svg>
             </div>
             <div className="space-y-1">
-              <p className="font-display text-lg font-medium leading-snug">{successTitle}</p>
+              <p className="text-lg font-bold leading-snug">{successTitle}</p>
               <p className={`text-sm leading-relaxed ${helperClasses}`}>{successBody}</p>
               <button
                 type="button"
@@ -131,7 +129,7 @@ export const EmailCaptureForm: React.FC<EmailCaptureFormProps> = ({
                   setStatus('idle');
                 }}
                 className={`mt-2 inline-block text-xs font-medium underline underline-offset-4 transition-colors ${
-                  isDark ? 'text-[#D5B878] hover:text-[#F6EFE2]' : 'text-[#85652A] hover:text-[#141414]'
+                  isDark ? 'text-[#9CC4EC] hover:text-[#FFFFFF]' : 'text-[#B82210] hover:text-[#101B30]'
                 }`}
               >
                 Use a different email
@@ -175,7 +173,7 @@ export const EmailCaptureForm: React.FC<EmailCaptureFormProps> = ({
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                data-cursor="Subscribe"
+               
                 className={`inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-full font-medium whitespace-nowrap shrink-0 transition-[background-color,transform] duration-200 active:scale-[0.98] disabled:opacity-70 ${buttonClasses} ${btnSize}`}
               >
                 {status === 'loading' ? (
@@ -196,8 +194,8 @@ export const EmailCaptureForm: React.FC<EmailCaptureFormProps> = ({
               <p
                 id={errorId}
                 role="alert"
-                className={`mt-2.5 flex items-center gap-1.5 text-xs font-medium ${
-                  isDark ? 'text-[#F3C59F]' : 'text-[#8C2D19]'
+                className={`mt-2.5 flex items-center gap-1.5 text-sm font-medium ${
+                  isDark ? 'text-white' : 'text-[#B82210]'
                 }`}
               >
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -206,7 +204,7 @@ export const EmailCaptureForm: React.FC<EmailCaptureFormProps> = ({
             ) : null}
 
             {helperText ? (
-              <p className={`mt-3 text-xs leading-relaxed ${helperClasses}`}>{helperText}</p>
+              <p className={`mt-3 text-sm leading-relaxed ${helperClasses}`}>{helperText}</p>
             ) : null}
           </motion.form>
         )}
